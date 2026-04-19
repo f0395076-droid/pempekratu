@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PO PEMPEK RATU - Gurih & Kenyal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #fef2f2; 
+            font-family: 'Poppins', sans-serif;
+        }
+        .bg-kuning { background-color: #ffde00; }
+        .bg-merah { background-color: #e60000; }
+        .text-merah { color: #e60000; }
+        
+        .marquee-container { 
+            background: #e60000; 
+            color: #ffde00; 
+            padding: 12px 0; 
+            overflow: hidden;
+            border-bottom: 4px solid #ffde00;
+        }
+        .marquee-text { 
+            display: inline-block; 
+            white-space: nowrap; 
+            animation: scroll 20s linear infinite; 
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+        @keyframes scroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        
+        .card-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-10">
+
+    <div class="marquee-container">
+        <div class="marquee-text">
+            SELAMAT DATANG DI TOKO PEMPEK RATU GURIH KENYAL CUKO NENDANG — PESAN SEKARANG SEBELUM KEHABISAN! — 
+        </div>
+    </div>
+
+    <div class="max-w-md mx-auto mt-8 px-4">
+        <div class="bg-white rounded-3xl overflow-hidden card-shadow border-4 border-merah">
+            
+            <div class="bg-kuning p-8 text-center relative">
+                <div class="absolute top-0 left-0 w-full h-2 bg-merah"></div>
+                <img src="https://i.ibb.co.com/VYp2XxJn/image-428a4b.png" alt="Logo Pempek Ratu" 
+                     class="w-32 h-32 mx-auto object-cover rounded-full border-4 border-merah shadow-lg mb-4 bg-white">
+                <h1 class="text-3xl font-black text-merah tracking-tighter">PEMPEK RATU</h1>
+                <p class="text-merah font-bold text-sm tracking-widest uppercase">Gurih • Kenyal • Cuko Nendang</p>
+            </div>
+
+            <form id="orderForm" class="p-6 space-y-6">
+                
+                <div>
+                    <label class="block text-sm font-black text-gray-700 uppercase mb-2">Nama Pemesan</label>
+                    <input type="text" name="nama" required placeholder="Contoh: Papah Jabed" 
+                           class="w-full border-2 border-gray-200 p-4 rounded-2xl focus:border-merah focus:ring-2 focus:ring-merah outline-none transition-all text-lg font-bold">
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-4 border-2 border-dashed border-gray-300">
+                    <h3 class="font-black text-merah mb-4 flex items-center justify-center">
+                        <span class="bg-merah text-white px-3 py-1 rounded-lg text-xs uppercase tracking-tighter">Pilih Menu Satuan</span>
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm border border-gray-100">
+                            <span class="font-bold text-gray-800">Pempek Telor <span class="text-merah">(2k)</span></span>
+                            <input type="number" name="telor" value="0" min="0" data-price="2000" class="qty w-16 text-center font-black text-merah border-b-2 border-merah focus:outline-none">
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm border border-gray-100">
+                            <span class="font-bold text-gray-800">Pempek Adaan <span class="text-merah">(2k)</span></span>
+                            <input type="number" name="adaan" value="0" min="0" data-price="2000" class="qty w-16 text-center font-black text-merah border-b-2 border-merah focus:outline-none">
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm border border-gray-100">
+                            <span class="font-bold text-gray-800">Pempek Lenjer <span class="text-merah">(1k)</span></span>
+                            <input type="number" name="lenjer" value="0" min="0" data-price="1000" class="qty w-16 text-center font-black text-merah border-b-2 border-merah focus:outline-none">
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm border border-gray-100">
+                            <span class="font-bold text-gray-800">Tekwan Porsi <span class="text-merah">(10k)</span></span>
+                            <input type="number" name="tekwan" value="0" min="0" data-price="10000" class="qty w-16 text-center font-black text-merah border-b-2 border-merah focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-merah rounded-2xl p-5 text-white flex justify-between items-center shadow-lg">
+                    <div class="flex flex-col">
+                        <span class="text-xs uppercase font-bold opacity-80">Total Pembayaran</span>
+                        <span class="text-2xl font-black tracking-tight">Rp <span id="displayTotal">0</span></span>
+                    </div>
+                    <input type="hidden" name="total" id="hiddenTotal" value="0">
+                    <div class="bg-kuning p-2 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-merah" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" 
+                        class="w-full bg-kuning hover:bg-yellow-400 text-merah font-black py-5 rounded-2xl shadow-[0_5px_0_0_#cc0000] active:translate-y-1 active:shadow-none transition-all uppercase tracking-tighter text-lg border-2 border-merah">
+                    Kirim Pesanan Sekarang
+                </button>
+            </form>
+
+            <div id="successMsg" class="hidden p-8 text-center">
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-black text-gray-800">BERHASIL!</h2>
+                <p class="text-gray-600 font-medium">Data pesanan sudah masuk ke Spreadsheet Pempek Ratu.</p>
+            </div>
+
+        </div>
+
+        <p class="text-center mt-6 text-gray-400 text-sm font-bold">
+            ADMIN WA: <span class="text-merah">08990078220</span>
+        </p>
+    </div>
+
+    <script>
+        const form = document.getElementById('orderForm');
+        const qtyInputs = document.querySelectorAll('.qty');
+        const displayTotal = document.getElementById('displayTotal');
+        const hiddenTotal = document.getElementById('hiddenTotal');
+        const successMsg = document.getElementById('successMsg');
+        const btn = document.getElementById('submitBtn');
+
+        // Update Total Otomatis
+        qtyInputs.forEach(input => {
+            input.addEventListener('input', () => {
+                let total = 0;
+                qtyInputs.forEach(i => {
+                    total += (parseInt(i.value) || 0) * parseInt(i.dataset.price);
+                });
+                displayTotal.innerText = total.toLocaleString('id-ID');
+                hiddenTotal.value = total;
+            });
+        });
+
+        // Pengiriman Data ke Google Sheets
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            if(hiddenTotal.value == 0) {
+                alert("Silakan pilih minimal 1 menu!");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "MENGIRIM...";
+            
+            // PASTI KAN ANDA SUDAH MENYALIN URL WEB APP DARI GOOGLE APPS SCRIPT
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbw9-vcFtADi8McyGyrLuoiLOSrARPGL0hLyWGzUqdDYeL2Sbfo_801rCW9LUX2I6aUq/exec';
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                form.classList.add('hidden');
+                successMsg.classList.remove('hidden');
+                setTimeout(() => {
+                    location.reload(); 
+                }, 4000);
+            })
+            .catch(error => {
+                alert('Gagal mengirim! Periksa koneksi atau URL Apps Script.');
+                btn.disabled = false;
+                btn.innerText = "Kirim Pesanan Sekarang";
+            });
+        });
+    </script>
+</body>
+</html>
